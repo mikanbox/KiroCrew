@@ -124,6 +124,32 @@ def _forget_chat_list_event_books():
 
 
 @per_test_guard
+def _forget_pr_watch_turns():
+    """Start and end each test with no watch turn, kept turn fact, stalled slot or bound
+    source (``dashboard.mcp_watch_turns``), and no awake-time anchor
+    (``events.pr_watch``). Read from ``sys.modules``, so the floor does not import them.
+    """
+
+    def clear():
+        for name, attribute in (
+            ("kiro_crew.dashboard.mcp_watch_turns", "_RUNNING"),
+            ("kiro_crew.dashboard.mcp_watch_turns", "_KEPT"),
+            ("kiro_crew.dashboard.mcp_watch_turns", "_STALLED"),
+            ("kiro_crew.dashboard.mcp_watch_turns", "_SOURCE"),
+            ("kiro_crew.events.pr_watch", "_ANCHORS"),
+        ):
+            module = _if_loaded(name)
+            if module is not None:
+                getattr(module, attribute).clear()
+
+    clear()
+    try:
+        yield
+    finally:
+        clear()
+
+
+@per_test_guard
 def _forget_chat_event_streams():
     """Start and end each test with no gateway chat-stream log and no chat-stream
     state (``crew_api_chat_event_records``, ``crew_api_chat_events``).
@@ -277,6 +303,8 @@ _CLEARED_IN_PLACE = {
     # The tool calls YOLO alone approved, which a timed grant's end stops, the calls put
     # to a card, which a YOLO switched on may answer, and whose YOLO holds each noted job.
     _DASH + "background_tasks": ("_GRANT_CALLS", "_CARD_CALLS"),
+    # The calls Trust would approve with no card.
+    _DASH + "background_grant_end": ("TRUSTED_CALLS",),
     # The chats an earlier test's crash left waiting for a reconnect.
     _DASH + "kas_workflow_triggers": ("_RECONNECTS",),
     # Each test sees its own first scoped-hook miss logged, and its own first search the
@@ -417,6 +445,16 @@ def _forget_followed_crew_boards():
     for name in ("_asks", "_asks_only"):
         if held := getattr(mod, name, None):
             held.clear()
+
+
+@per_test_guard
+def _forget_workers_a_person_ended():
+    """Drop the workers ``worker_ended`` notes as stopped or closed by a person.
+
+    Tests reuse worker keys, so one test's Stop would make a later test's item stale.
+    """
+    if mod := sys.modules.get("kiro_crew.worker_ended"):
+        mod._ended.clear()
 
 
 @per_test_guard

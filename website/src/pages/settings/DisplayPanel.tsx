@@ -38,6 +38,8 @@ import { isFontInstalled, monospaceFontStack, proportionalFontStack } from '../.
 
 import { i18nT } from '../../i18n/t'
 import { CrewIndicatorSetting } from './CrewIndicatorSetting'
+import { TerminalQuickCommands } from './TerminalQuickCommands'
+import { quickCommandsFromConfig, type QuickCommand } from '../../utils/quickCommands'
 import { useGatewayPlatform } from '../../hooks/useGatewayPlatform'
 import { ThemeDroppedRulesNotice } from './ThemeDroppedRulesNotice'
 import { ThemeExperienceSettings } from './ThemeExperienceSettings'
@@ -283,7 +285,7 @@ export function DisplayPanel({ basePath }: { basePath?: string } = {}) {
       expand_linked_items?: boolean
       command_bar_enabled?: boolean
       milestones_enabled?: boolean
-      terminal?: { shell?: string; completion?: { enabled?: boolean }; reuse_current?: boolean; external_app?: string }
+      terminal?: { shell?: string; completion?: { enabled?: boolean }; reuse_current?: boolean; quick_commands?: unknown; external_app?: string }
       remote_editor?: { editor?: string; host?: string }
     }
   }
@@ -397,6 +399,25 @@ export function DisplayPanel({ basePath }: { basePath?: string } = {}) {
       setConfigPathValue(cached as KirocrewCfg, 'dashboard.terminal.reuse_current', value),
     onFailure: (err: unknown) => setReuseCurrentError(saveFailureText(err, i18nT('pages.settings.displayPanel.terminal_reuse_current_save_failed'))),
     onSupersede: () => setReuseCurrentError(null),
+  }))
+
+  // The terminal panel's Run / Stop buttons (dashboard.terminal.quick_commands).
+  // The whole list is one value, so the overlay holds the whole list.
+  const serverQuickCommands = useMemo(
+    () => quickCommandsFromConfig(mcQ.data?.dashboard?.terminal?.quick_commands),
+    [mcQ.data?.dashboard?.terminal?.quick_commands],
+  )
+  const shownQuickCommands = overlay.shown('dashboard.terminal.quick_commands', serverQuickCommands)
+  const [quickCommandsError, setQuickCommandsError] = useState<string | null>(null)
+  const quickCommandsMut = useMutation(overlay.mutationOpts<QuickCommand[]>({
+    queryKey: ['kirocrewConfig'],
+    mutationFn: (value: QuickCommand[]) => api.patchConfig('dashboard.terminal.quick_commands', value),
+    path: () => 'dashboard.terminal.quick_commands',
+    displayValue: v => v,
+    applyToCache: (cached, value) =>
+      setConfigPathValue(cached as KirocrewCfg, 'dashboard.terminal.quick_commands', value),
+    onFailure: (err: unknown) => setQuickCommandsError(saveFailureText(err, i18nT('pages.settings.terminalQuickCommands.save_failed'))),
+    onSupersede: () => setQuickCommandsError(null),
   }))
 
   // The terminal app "Open in external terminal" starts
@@ -1204,6 +1225,18 @@ export function DisplayPanel({ basePath }: { basePath?: string } = {}) {
               above — `shellDraft` and `installValue` on this panel would be
               discarded by the hand-off's navigation. */}
           <ErrorNotice message={reuseCurrentError} variant="inline" />
+          {/* Owner only: each line is a command this machine runs when its
+              button is pressed (`config.security`, like the shell above). */}
+          <OwnerOnly action="config.security">
+            <TerminalQuickCommands
+              commands={shownQuickCommands}
+              onChange={v => quickCommandsMut.mutate(v)}
+              disabled={quickCommandsMut.isPending || !mcQ.isSuccess}
+            />
+          </OwnerOnly>
+          {/* No hand-off: same unsaved-draft reason as the toggles above — the
+              add field's draft would be discarded by the hand-off's navigation. */}
+          <ErrorNotice message={quickCommandsError} variant="inline" />
           {showExternalAppPicker && (
             <>
               <SettingsSelect

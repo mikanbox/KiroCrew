@@ -14133,6 +14133,20 @@
       "defaultValue": false
     },
     {
+      "path": "dashboard.terminal.quick_commands",
+      "kind": "core",
+      "type": "array",
+      "required": false,
+      "deprecated": false,
+      "sensitive": false,
+      "tags": [],
+      "label": "Quick commands",
+      "help": "Buttons the terminal panel shows under its tabs, each a {\"command\": \"...\", \"label\": \"...\"} entry (\"label\" optional, shown on the button instead of the command). Run types the command into a new terminal tab that starts in the selected chat's project directory; Stop sends Ctrl-C to that tab. Empty (the default) shows no buttons. At most 16 entries. Owner only: each command is run by this machine when the button is pressed.",
+      "hasChildren": true,
+      "enumValues": null,
+      "defaultValue": []
+    },
+    {
       "path": "dashboard.terminal.external_app",
       "kind": "core",
       "type": "string",

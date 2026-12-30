@@ -7992,6 +7992,16 @@
       "reconnect": "重新连接",
       "hide_card": "隐藏",
       "show_card": "显示连接状态"
+    },
+    "quickCommands": {
+      "label": "快捷命令",
+      "run": "运行 {{command}}",
+      "stop": "停止 {{command}}",
+      "error_title": "快捷命令未运行",
+      "not_sent_error": "{{command}} 未启动：新终端没有响应。请重试。",
+      "no_tab_error": "{{command}} 未启动：打开的终端过多。请关闭一个后重试。",
+      "stop_failed_error": "无法停止 {{command}}：它的终端已断开连接。",
+      "more": "更多快捷命令"
     }
   },
   "hooks": {
@@ -19689,6 +19699,17 @@
         "new_only": "仅新增的条目",
         "only_where": "仅包含满足条件的条目",
         "skip_where": "跳过满足条件的条目"
+      },
+      "terminalQuickCommands": {
+        "label": "快捷命令",
+        "hint": "终端标签页下方的“运行”和“停止”按钮。每条命令都在项目目录下的新标签页中运行。",
+        "add": "添加",
+        "remove": "移除 {{command}}",
+        "invalid": "请将命令写在一行内，且不含控制字符。",
+        "full": "最多 {{max}} 条命令。",
+        "save_failed": "无法保存快捷命令。",
+        "label_placeholder": "标签（可选）",
+        "command_placeholder": "命令"
       }
     },
     "settingsPage": {

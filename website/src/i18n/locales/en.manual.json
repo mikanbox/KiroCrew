@@ -4897,6 +4897,16 @@
       "stop_failed_named": "Couldn't stop {{name}}",
       "stop_unknown_named": "{{name}} may still be running. Press Stop to try again.",
       "stop_unconfirmed": "Stopping… not confirmed yet"
+    },
+    "quickCommands": {
+      "label": "Quick commands",
+      "run": "Run {{command}}",
+      "stop": "Stop {{command}}",
+      "error_title": "Quick command didn't run",
+      "not_sent_error": "{{command}} didn't start because the new terminal did not respond. Try again.",
+      "no_tab_error": "{{command}} didn't start: too many terminals are open. Close one and try again.",
+      "stop_failed_error": "Couldn't stop {{command}}: its terminal is no longer connected.",
+      "more": "More quick commands"
     }
   },
   "hooks": {
@@ -11672,6 +11682,17 @@
         "error_agent_gone": "That agent is not installed. Pick another agent.",
         "error_expired": "This connection has expired. Make a new one.",
         "error_removed": "This connection was removed."
+      },
+      "terminalQuickCommands": {
+        "label": "Quick commands",
+        "hint": "Run and Stop buttons under the terminal tabs. Each command runs in a new tab in the project directory.",
+        "add": "Add",
+        "remove": "Remove {{command}}",
+        "invalid": "Enter the command on one line, without control characters.",
+        "full": "At most {{max}} commands.",
+        "save_failed": "Couldn't save the quick commands.",
+        "label_placeholder": "Label (optional)",
+        "command_placeholder": "Command"
       }
     },
     "developer": {

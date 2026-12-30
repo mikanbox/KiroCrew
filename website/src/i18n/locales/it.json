@@ -8300,6 +8300,16 @@
       "reconnect": "Riconnetti",
       "hide_card": "Nascondi",
       "show_card": "Mostra lo stato della connessione"
+    },
+    "quickCommands": {
+      "label": "Comandi rapidi",
+      "run": "Esegui {{command}}",
+      "stop": "Arresta {{command}}",
+      "error_title": "Il comando rapido non è stato eseguito",
+      "not_sent_error": "{{command}} non è partito perché il nuovo terminale non ha risposto. Riprova.",
+      "no_tab_error": "{{command}} non è partito: ci sono troppi terminali aperti. Chiudine uno e riprova.",
+      "stop_failed_error": "Impossibile arrestare {{command}}: il suo terminale non è più connesso.",
+      "more": "Altri comandi rapidi"
     }
   },
   "hooks": {
@@ -20613,6 +20623,17 @@
         "new_only": "Solo elementi nuovi",
         "only_where": "Solo elementi in cui",
         "skip_where": "Salta gli elementi in cui"
+      },
+      "terminalQuickCommands": {
+        "label": "Comandi rapidi",
+        "hint": "Pulsanti Esegui e Arresta sotto le schede del terminale. Ogni comando viene eseguito in una nuova scheda, nella directory del progetto.",
+        "add": "Aggiungi",
+        "remove": "Rimuovi {{command}}",
+        "invalid": "Inserisci il comando su una sola riga, senza caratteri di controllo.",
+        "full": "Al massimo {{max}} comandi.",
+        "save_failed": "Impossibile salvare i comandi rapidi.",
+        "label_placeholder": "Etichetta (facoltativa)",
+        "command_placeholder": "Comando"
       }
     },
     "settingsPage": {

@@ -57,6 +57,23 @@ class TestTerminalOwnerAuthorization:
         assert json.loads(response.body)["code"] == "owner_only"
 
 
+class TestTerminalListBusy:
+    @pytest.mark.parametrize(("front", "busy"), [(True, False), (False, True), (None, None)])
+    @pytest.mark.asyncio
+    async def test_the_list_says_whether_a_command_holds_the_foreground(
+        self, monkeypatch, front, busy
+    ):
+        from aiohttp.test_utils import TestClient, TestServer
+        from terminal_handler_helpers import _make_app
+
+        monkeypatch.setattr(terminal, "shell_in_front", lambda _sess: front)
+        async with TestClient(TestServer(_make_app({"s1": _make_session("s1")}))) as client:
+            resp = await client.get("/api/terminal/sessions")
+
+            assert resp.status == 200
+            assert [s["busy"] for s in (await resp.json())["sessions"]] == [busy]
+
+
 # ── _resolve_shell ──
 
 

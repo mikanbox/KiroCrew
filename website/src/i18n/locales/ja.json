@@ -7992,6 +7992,16 @@
       "reconnect": "再接続",
       "hide_card": "非表示",
       "show_card": "接続の状態を表示"
+    },
+    "quickCommands": {
+      "label": "クイックコマンド",
+      "run": "{{command}} を実行",
+      "stop": "{{command}} を停止",
+      "error_title": "クイックコマンドを実行できませんでした",
+      "not_sent_error": "新しいターミナルが応答しなかったため、{{command}} を開始できませんでした。もう一度お試しください。",
+      "no_tab_error": "開いているターミナルが多すぎるため、{{command}} を開始できませんでした。1 つ閉じてからもう一度お試しください。",
+      "stop_failed_error": "{{command}} を停止できませんでした。ターミナルの接続が切れています。",
+      "more": "その他のクイックコマンド"
     }
   },
   "hooks": {
@@ -19689,6 +19699,17 @@
         "new_only": "新しい項目のみ",
         "only_where": "対象にする条件",
         "skip_where": "除外する条件"
+      },
+      "terminalQuickCommands": {
+        "label": "クイックコマンド",
+        "hint": "ターミナルのタブの下に表示される実行・停止ボタンです。各コマンドは、プロジェクトのディレクトリの新しいタブで実行されます。",
+        "add": "追加",
+        "remove": "{{command}} を削除",
+        "invalid": "コマンドは制御文字を含めず、1 行で入力してください。",
+        "full": "コマンドは最大 {{max}} 件です。",
+        "save_failed": "クイックコマンドを保存できませんでした。",
+        "label_placeholder": "ラベル（任意）",
+        "command_placeholder": "コマンド"
       }
     },
     "settingsPage": {

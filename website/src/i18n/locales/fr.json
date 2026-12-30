@@ -8300,6 +8300,16 @@
       "reconnect": "Reconnecter",
       "hide_card": "Masquer",
       "show_card": "Afficher l’état de la connexion"
+    },
+    "quickCommands": {
+      "label": "Commandes rapides",
+      "run": "Exécuter {{command}}",
+      "stop": "Arrêter {{command}}",
+      "error_title": "La commande rapide n’a pas été exécutée",
+      "not_sent_error": "{{command}} n’a pas démarré, car le nouveau terminal n’a pas répondu. Réessayez.",
+      "no_tab_error": "{{command}} n’a pas démarré : trop de terminaux sont ouverts. Fermez-en un et réessayez.",
+      "stop_failed_error": "Impossible d’arrêter {{command}} : son terminal n’est plus connecté.",
+      "more": "Autres commandes rapides"
     }
   },
   "hooks": {
@@ -20613,6 +20623,17 @@
         "new_only": "Nouveaux éléments seulement",
         "only_where": "Seulement les éléments où",
         "skip_where": "Ignorer les éléments où"
+      },
+      "terminalQuickCommands": {
+        "label": "Commandes rapides",
+        "hint": "Boutons Exécuter et Arrêter sous les onglets du terminal. Chaque commande s’exécute dans un nouvel onglet, dans le répertoire du projet.",
+        "add": "Ajouter",
+        "remove": "Retirer {{command}}",
+        "invalid": "Saisissez la commande sur une seule ligne, sans caractère de contrôle.",
+        "full": "{{max}} commandes au maximum.",
+        "save_failed": "Impossible d’enregistrer les commandes rapides.",
+        "label_placeholder": "Étiquette (facultative)",
+        "command_placeholder": "Commande"
       }
     },
     "settingsPage": {

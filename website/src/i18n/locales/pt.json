@@ -8300,6 +8300,16 @@
       "reconnect": "Reconectar",
       "hide_card": "Ocultar",
       "show_card": "Mostrar estado da conexão"
+    },
+    "quickCommands": {
+      "label": "Comandos rápidos",
+      "run": "Executar {{command}}",
+      "stop": "Parar {{command}}",
+      "error_title": "O comando rápido não foi executado",
+      "not_sent_error": "{{command}} não iniciou porque o novo terminal não respondeu. Tente novamente.",
+      "no_tab_error": "{{command}} não iniciou: há terminais demais abertos. Feche um e tente novamente.",
+      "stop_failed_error": "Não foi possível parar {{command}}: o terminal dele não está mais conectado.",
+      "more": "Mais comandos rápidos"
     }
   },
   "hooks": {
@@ -20613,6 +20623,17 @@
         "new_only": "Somente itens novos",
         "only_where": "Somente itens em que",
         "skip_where": "Ignorar itens em que"
+      },
+      "terminalQuickCommands": {
+        "label": "Comandos rápidos",
+        "hint": "Botões de executar e parar abaixo das abas do terminal. Cada comando é executado em uma nova aba, no diretório do projeto.",
+        "add": "Adicionar",
+        "remove": "Remover {{command}}",
+        "invalid": "Digite o comando em uma única linha, sem caracteres de controle.",
+        "full": "No máximo {{max}} comandos.",
+        "save_failed": "Não foi possível salvar os comandos rápidos.",
+        "label_placeholder": "Rótulo (opcional)",
+        "command_placeholder": "Comando"
       }
     },
     "settingsPage": {

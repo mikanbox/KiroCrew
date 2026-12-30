@@ -7992,6 +7992,16 @@
       "reconnect": "다시 연결",
       "hide_card": "숨기기",
       "show_card": "연결 상태 보기"
+    },
+    "quickCommands": {
+      "label": "빠른 명령",
+      "run": "{{command}} 실행",
+      "stop": "{{command}} 중지",
+      "error_title": "빠른 명령을 실행하지 못했습니다",
+      "not_sent_error": "새 터미널이 응답하지 않아 {{command}}을(를) 시작하지 못했습니다. 다시 시도하세요.",
+      "no_tab_error": "열린 터미널이 너무 많아 {{command}}을(를) 시작하지 못했습니다. 하나를 닫고 다시 시도하세요.",
+      "stop_failed_error": "{{command}}을(를) 중지하지 못했습니다. 해당 터미널의 연결이 끊어졌습니다.",
+      "more": "빠른 명령 더보기"
     }
   },
   "hooks": {
@@ -19689,6 +19699,17 @@
         "new_only": "새 항목만",
         "only_where": "포함할 조건",
         "skip_where": "건너뛸 조건"
+      },
+      "terminalQuickCommands": {
+        "label": "빠른 명령",
+        "hint": "터미널 탭 아래의 실행 및 중지 버튼입니다. 각 명령은 프로젝트 디렉터리의 새 탭에서 실행됩니다.",
+        "add": "추가",
+        "remove": "{{command}} 제거",
+        "invalid": "명령은 제어 문자 없이 한 줄로 입력하세요.",
+        "full": "명령은 최대 {{max}}개입니다.",
+        "save_failed": "빠른 명령을 저장하지 못했습니다.",
+        "label_placeholder": "레이블(선택)",
+        "command_placeholder": "명령"
       }
     },
     "settingsPage": {

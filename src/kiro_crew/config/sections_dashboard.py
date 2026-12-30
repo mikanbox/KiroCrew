@@ -1142,6 +1142,23 @@ class DashboardConfig:
                         ),
                     },
                 },
+                "quick_commands": {
+                    "type": "array",
+                    "default": [],
+                    "x-meta": {
+                        "label": "Quick commands",
+                        "help": (
+                            "Buttons the terminal panel shows under its tabs, each a "
+                            '{"command": "...", "label": "..."} entry ("label" optional, '
+                            "shown on the button instead of the command). Run types the "
+                            "command into a new terminal tab that starts in the selected "
+                            "chat's project directory; Stop sends Ctrl-C to that tab. "
+                            "Empty (the default) shows no buttons. At most 16 entries. "
+                            "Owner only: each command is run by this machine when the "
+                            "button is pressed."
+                        ),
+                    },
+                },
                 # The choices are EXTERNAL_TERMINAL_APPS above, the desktop
                 # shell's launch allowlist. Unset by default, and any other
                 # value reads as unset where it is used.

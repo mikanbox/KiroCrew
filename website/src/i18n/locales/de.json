@@ -8146,6 +8146,16 @@
       "reconnect": "Neu verbinden",
       "hide_card": "Ausblenden",
       "show_card": "Verbindungsstatus anzeigen"
+    },
+    "quickCommands": {
+      "label": "Schnellbefehle",
+      "run": "{{command}} ausführen",
+      "stop": "{{command}} beenden",
+      "error_title": "Schnellbefehl wurde nicht ausgeführt",
+      "not_sent_error": "{{command}} wurde nicht gestartet, weil das neue Terminal nicht geantwortet hat. Versuche es erneut.",
+      "no_tab_error": "{{command}} wurde nicht gestartet: Es sind zu viele Terminals geöffnet. Schließe eines und versuche es erneut.",
+      "stop_failed_error": "{{command}} konnte nicht beendet werden: Das zugehörige Terminal ist nicht mehr verbunden.",
+      "more": "Weitere Schnellbefehle"
     }
   },
   "hooks": {
@@ -20151,6 +20161,17 @@
         "new_only": "Nur neue Einträge",
         "only_where": "Nur Einträge, bei denen",
         "skip_where": "Einträge überspringen, bei denen"
+      },
+      "terminalQuickCommands": {
+        "label": "Schnellbefehle",
+        "hint": "Schaltflächen zum Ausführen und Beenden unter den Terminal-Tabs. Jeder Befehl läuft in einem neuen Tab im Projektverzeichnis.",
+        "add": "Hinzufügen",
+        "remove": "{{command}} entfernen",
+        "invalid": "Gib den Befehl in einer einzelnen Zeile ein, ohne Steuerzeichen.",
+        "full": "Höchstens {{max}} Befehle.",
+        "save_failed": "Die Schnellbefehle konnten nicht gespeichert werden.",
+        "label_placeholder": "Beschriftung (optional)",
+        "command_placeholder": "Befehl"
       }
     },
     "settingsPage": {

@@ -8126,6 +8126,16 @@
       "reconnect": "Yeniden bağlan",
       "hide_card": "Gizle",
       "show_card": "Bağlantı durumunu göster"
+    },
+    "quickCommands": {
+      "label": "Hızlı komutlar",
+      "run": "{{command}} komutunu çalıştır",
+      "stop": "{{command}} komutunu durdur",
+      "error_title": "Hızlı komut çalıştırılamadı",
+      "not_sent_error": "Yeni terminal yanıt vermediği için {{command}} başlatılamadı. Tekrar deneyin.",
+      "no_tab_error": "{{command}} başlatılamadı: çok fazla terminal açık. Birini kapatıp tekrar deneyin.",
+      "stop_failed_error": "{{command}} durdurulamadı: terminalinin bağlantısı kopmuş.",
+      "more": "Diğer hızlı komutlar"
     }
   },
   "connectedComputers": {
@@ -21830,6 +21840,17 @@
         "new_only": "Yalnızca yeni öğeler",
         "only_where": "Yalnızca şu öğeler",
         "skip_where": "Atlanacak öğeler"
+      },
+      "terminalQuickCommands": {
+        "label": "Hızlı komutlar",
+        "hint": "Terminal sekmelerinin altındaki Çalıştır ve Durdur düğmeleri. Her komut, proje dizininde yeni bir sekmede çalışır.",
+        "add": "Ekle",
+        "remove": "{{command}} komutunu kaldır",
+        "invalid": "Komutu tek satırda, denetim karakteri olmadan girin.",
+        "full": "En fazla {{max}} komut.",
+        "save_failed": "Hızlı komutlar kaydedilemedi.",
+        "label_placeholder": "Etiket (isteğe bağlı)",
+        "command_placeholder": "Komut"
       }
     },
     "settingsPage": {

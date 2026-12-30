@@ -503,6 +503,8 @@ _CODE_EXEC_SETTINGS: frozenset[str] = frozenset(
         "agent.acp_backend",
         "agent.kas_bundle",
         "dashboard.remote_editor.host",
+        # Each line is a command this machine runs when its button is pressed.
+        "dashboard.terminal.quick_commands",
         "dashboard.terminal.shell",
         "knowledge.extraction_backend",
         "session.pool_agent",

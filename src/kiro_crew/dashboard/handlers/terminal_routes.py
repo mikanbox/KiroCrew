@@ -31,6 +31,8 @@ from kiro_crew.dashboard.handlers.terminal_session import (
     _get_registry,
     _is_enabled,
     _sel,
+    _TerminalSession,
+    shell_in_front,
 )
 from kiro_crew.dashboard.handlers.terminal_shell import _resolve_shell
 from kiro_crew.executors import discovery_executor
@@ -38,6 +40,14 @@ from kiro_crew.executors import discovery_executor
 # The facade's logger, so a log filter or capture keyed on the terminal handler's
 # name sees this module's records too.
 logger = logging.getLogger("kiro_crew.dashboard.handlers.terminal")
+
+
+def _busy(sess: _TerminalSession) -> bool | None:
+    """Whether a command, not the shell, holds *sess*'s foreground; None when unreadable."""
+    if sess.proc is None:
+        return None
+    front = shell_in_front(sess)
+    return None if front is None else not front
 
 
 async def api_terminal_create(request: web.Request) -> web.Response:
@@ -235,6 +245,9 @@ async def api_terminal_list(request: web.Request) -> web.Response:
                 "session_id": sid,
                 "pid": _sess_pid(sess),
                 "alive": _sess_alive(sess),
+                # True while a command holds the terminal's foreground, False at the
+                # shell's prompt, None where that cannot be read (Windows).
+                "busy": _busy(sess),
                 "cols": sess.cols,
                 "rows": sess.rows,
                 "connected": sess.ws is not None and not sess.ws.closed,

@@ -90,6 +90,7 @@ from kiro_crew.config.sections import (
 )
 from kiro_crew.config.service_sections import LOW_BATTERY_PCT_MAX, ON_BATTERY_MODES
 from kiro_crew.config.strands_providers import validate_strands_providers_patch
+from kiro_crew.config.terminal_quick_commands import validate_quick_commands
 from kiro_crew.context_management import RESULT_FILE_MAX_BYTES
 from kiro_crew.dashboard.core_config_models import _validate_role_model
 from kiro_crew.decision_model_id import MODEL_ID_RE as _DECISION_MODEL_ID_RE
@@ -510,6 +511,18 @@ _EDITABLE_CONFIG: dict[str, dict] = {
     # next click with no restart. Only a literal `true` turns it on — a
     # hand-edited non-boolean stays off.
     "dashboard.terminal.reuse_current": {"type": "bool"},
+    # The terminal panel's one-click Run / Stop buttons (Settings -> Display ->
+    # Terminal). Each entry is a command line plus an optional button label. The line
+    # is typed into a fresh terminal tab when its button is pressed, so every entry is
+    # a command this machine runs: the key is an owner-only security setting
+    # (`config.security`). No change card reaches it: a card's `value` must be a scalar
+    # or a record, never a list. `_CODE_EXEC_SETTINGS` classes it as code exec for the
+    # card's risk display. The whole list is written at once and checked by
+    # `validate_quick_commands`.
+    "dashboard.terminal.quick_commands": {
+        "type": "normalized",
+        "normalize": validate_quick_commands,
+    },
     # The per-row unread dot on sidebar session cards (Settings → Chat →
     # Sessions). Default on; only a literal `false` hides it.
     "dashboard.show_unread_dot": {"type": "bool"},

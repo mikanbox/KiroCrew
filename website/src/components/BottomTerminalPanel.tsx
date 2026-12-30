@@ -22,6 +22,7 @@ import { useConfirm } from './ConfirmDialog'
 import { disposeTerminalSession, useDeleteTerminalSession, prewarmTerminal, preloadTerminal, openTerminalSearch, copyTerminalOutput } from './terminalSessions'
 import CliPanel from './LazyCliPanel'
 import ErrorNotice from './ErrorNotice'
+import QuickCommandsBar from './QuickCommandsBar'
 import { getTerminalTitle, useTerminalTitle, disposeTerminalConnection } from '../utils/terminalRegistry'
 import { useAppSelector } from '../store'
 import { selectActiveSlotProject } from '../store/chatSlice'
@@ -763,6 +764,9 @@ export function TerminalTabsView({ variant, deferOpen = false }: { variant: 'doc
           </button>
         )}
       </div>
+      {/* The popout is its own window with its own tabs, so only the dock
+          pairs a button with the tab its command runs in. */}
+      {variant === 'dock' && <QuickCommandsBar cwd={activeSlotProject} />}
       {/* Body — every terminal stays mounted (hidden when inactive) so the
           xterm session + scrollback survive tab switches. */}
       <div className="flex-1 min-h-0 relative">
